@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release Media Network | Global News Portal</title>
+    <meta name="description" content="Release Media Network - Your source for Sports, Tech, Business, and Automobile news.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (via CDN for standalone capability) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#D90429', // News Red
+                            dark: '#0F172A',
+                            blue: '#1E40AF',
+                            gray: '#F3F4F6'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Loader Animation */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #D90429;
+            width: 40px;
+            height: 40px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hover Image Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-white transition-colors duration-300 font-sans">
+
+    <!-- Loading Screen -->
+    <div id="global-loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white dark:bg-slate-900 transition-opacity duration-500">
+        <div class="loader mb-4"></div>
+        <h2 class="text-xl font-serif font-bold text-brand-dark dark:text-white">RMN</h2>
+        <p class="text-sm text-gray-500">Loading Latest News...</p>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="fixed bottom-8 right-8 z-40 bg-brand-red text-white p-3 rounded-full shadow-lg opacity-0 translate-y-10 transition-all duration-300 hover:bg-red-700 focus:outline-none" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-40 glass-nav transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="router.navigate('home')">
+                    <div class="w-10 h-10 bg-brand-red rounded-lg flex items-center justify-center mr-3 text-white font-serif font-bold text-xl">R</div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-black text-xl tracking-tight leading-none text-brand-dark dark:text-white">RELEASE</span>
+                        <span class="text-xs font-bold tracking-widest text-brand-red uppercase">Media Network</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex space-x-6">
+                    <a href="#" onclick="router.navigate('home')" class="nav-link font-medium text-gray-700 hover:text-brand-red dark:text-gray-300 dark:hover:text-white transition">Home</a>
+                    <a href="#" onclick="router.navigate('sports')" class="nav-link font-medium text-gray-700 hover:text-brand-red dark:text-gray-300 dark:hover:text-white transition">Sports</a>
+                    <a href="#" onclick="router.navigate('automobile')" class="nav-link font-medium text-gray-700 hover:text-brand-red dark:text-gray-300 dark:hover:text-white transition">Automobile</a>
+                    <a href="#" onclick="router.navigate('business')" class="nav-link font-medium text-gray-700 hover:text-brand-red dark:text-gray-300 dark:hover:text-white transition">Business</a>
+                    <a href="#" onclick="router.navigate('tech')" class="nav-link font-medium text-gray-700 hover:text-brand-red dark:text-gray-300 dark:hover:text-white transition">Tech & AI</a>
+                    <a href="#" onclick="router.navigate('films')" class="nav-link font-medium text-gray-700 hover:text-brand-red dark:text-gray-300 dark:hover:text-white transition">Films</a>
+                    <a href="#" onclick="router.navigate('education')" class="nav-link font-medium text-gray-700 hover:text-brand-red dark:text-gray-300 dark:hover:text-white transition">Education</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center space-x-4">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-slate-800 transition focus:outline-none">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                    <!-- Subscribe Button (Desktop) -->
+                    <button class="hidden md:block bg-brand-dark dark:bg-white dark:text-brand-dark text-white px-5 py-2 rounded-full text-sm font-bold hover:opacity-90 transition shadow-md transform hover:-translate-y-0.5">
+                        Subscribe
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-md text-gray-700 dark:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-800 absolute w-full shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="router.navigate('home')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-red hover:bg-gray-50 dark:text-white dark:hover:bg-slate-800">Home</a>
+                <a href="#" onclick="router.navigate('sports')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-red hover:bg-gray-50 dark:text-white dark:hover:bg-slate-800">Sports</a>
+                <a href="#" onclick="router.navigate('automobile')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-red hover:bg-gray-50 dark:text-white dark:hover:bg-slate-800">Automobile</a>
+                <a href="#" onclick="router.navigate('business')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-red hover:bg-gray-50 dark:text-white dark:hover:bg-slate-800">Business</a>
+                <a href="#" onclick="router.navigate('tech')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-red hover:bg-gray-50 dark:text-white dark:hover:bg-slate-800">Tech & AI</a>
+                <a href="#" onclick="router.navigate('films')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-red hover:bg-gray-50 dark:text-white dark:hover:bg-slate-800">Films</a>
+                <a href="#" onclick="router.navigate('education')" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-red hover:bg-gray-50 dark:text-white dark:hover:bg-slate-800">Education</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="pt-24 min-h-screen pb-12">
+        
+        <!-- Header Banner (Home Only) -->
+        <div id="home-banner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 hidden">
+            <div class="text-center py-10 bg-gradient-to-r from-brand-dark to-brand-blue rounded-3xl text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4 relative z-10">Today's Headlines</h1>
+                <p class="text-lg text-blue-100 max-w-2xl mx-auto relative z-10">Real-time updates from the world of Sports, Technology, Cinema and Finance.</p>
+                <div class="mt-6 text-sm font-semibold tracking-wider uppercase text-blue-200 relative z-10">
+                    <span id="current-date"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Container for SPA Views -->
+        <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Content Injected via JS -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-brand-red rounded flex items-center justify-center mr-2 font-serif font-bold text-lg">R</div>
+                        <span class="font-serif font-bold text-xl">Release Media</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Empowering the world with real-time, accurate, and unbiased news. Connecting you to the stories that matter.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-red transition"><i class="fab fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-red transition"><i class="fab fa-twitter text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-red transition"><i class="fab fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-red transition"><i class="fab fa-youtube text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b-2 border-brand-red inline-block pb-1">Quick Links</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Advertise With Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" onclick="showApiDocs()" class="hover:text-white transition text-brand-red">API Documentation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b-2 border-brand-red inline-block pb-1">Categories</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" onclick="router.navigate('sports')" class="hover:text-white transition">Sports</a></li>
+                        <li><a href="#" onclick="router.navigate('tech')" class="hover:text-white transition">Technology</a></li>
+                        <li><a href="#" onclick="router.navigate('business')" class="hover:text-white transition">Business</a></li>
+                        <li><a href="#" onclick="router.navigate('films')" class="hover:text-white transition">Entertainment</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-b-2 border-brand-red inline-block pb-1">Newsletter</h3>
+                    <p class="text-gray-400 text-sm mb-4">Get the latest headlines delivered to your inbox.</p>
+                    <form class="flex flex-col space-y-2" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <input type="email" placeholder="Your email address" class="bg-slate-800 text-white px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-brand-red text-sm border border-slate-700">
+                        <button type="submit" class="bg-brand-red hover:bg-red-700 text-white px-4 py-2 rounded font-bold text-sm transition uppercase tracking-wide">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Release Media Network. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                    <a href="#" class="hover:text-white">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Documentation Modal -->
+    <div id="docs-modal" class="fixed inset-0 z-50 hidden bg-black bg-opacity-80 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold font-serif text-brand-dark dark:text-white">Instagram API Integration Guide</h2>
+                    <button onclick="hideApiDocs()" class="text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+                </div>
+                <div class="prose dark:prose-invert text-sm text-gray-600 dark:text-gray-300">
+                    <p class="font-bold">How to connect 7 Different Instagram Accounts:</p>
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li>For each category (Sports, Tech, etc.), you need a separate Instagram account (or at least separate tokens if managing multiple via Meta).</li>
+                        <li>Go to <a href="https://developers.facebook.com/" target="_blank" class="text-blue-500 underline">Meta for Developers</a>.</li>
+                        <li>Generate a <strong>User Token</strong> and <strong>User ID</strong> for each specific Instagram account you want to source news from.</li>
+                        <li>Open this file code and locate the <code>CONFIG.ACCOUNTS</code> object.</li>
+                        <li>Paste the specific <code>token</code> and <code>userId</code> into the corresponding category slot.</li>
+                        <li>Set <code>USE_MOCK_DATA: false</code> to activate the live connection.</li>
+                    </ol>
+                    <div class="mt-4 p-4 bg-gray-100 dark:bg-slate-800 rounded">
+                        <code>
+                            ACCOUNTS: {<br>
+                            &nbsp;&nbsp;sports: { token: '...', userId: '...' },<br>
+                            &nbsp;&nbsp;tech: { token: '...', userId: '...' },<br>
+                            &nbsp;&nbsp;...<br>
+                            }
+                        </code>
+                    </div>
+                </div>
+                <div class="mt-6 text-right">
+                    <button onclick="hideApiDocs()" class="px-4 py-2 bg-brand-dark text-white rounded hover:bg-opacity-90">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN JAVASCRIPT LOGIC -->
+    <script>
+        /**
+         * CONFIGURATION
+         * Toggle USE_MOCK_DATA to 'false' to enable real Instagram API calls.
+         * You must provide a Token and User ID for EACH category's specific Instagram account.
+         */
+        const CONFIG = {
+            USE_MOCK_DATA: true, 
+            
+            // Configuration for each separate Instagram Account
+            ACCOUNTS: {
+                sports:     { token: '', userId: '' },
+                automobile: { token: '', userId: '' },
+                business:   { token: '', userId: '' },
+                tech:       { token: '', userId: '' },
+                agriculture:{ token: '', userId: '' },
+                films:      { token: '', userId: '' },
+                education:  { token: '', userId: '' }
+            },
+
+            POST_LIMIT_HOME: 4,         // Posts per section on homepage
+            POST_LIMIT_CATEGORY: 12     // Posts on category pages
+        };
+
+        // Categories Configuration
+        const CATEGORIES = [
+            { id: 'sports', label: 'Sports', color: 'bg-orange-600', keywords: 'sports,stadium,athlete,soccer', icon: 'fa-futbol' },
+            { id: 'automobile', label: 'Automobile', color: 'bg-blue-600', keywords: 'supercar,luxury car,automotive', icon: 'fa-car' },
+            { id: 'business', label: 'Business', color: 'bg-emerald-600', keywords: 'business meeting,finance,stock market', icon: 'fa-briefcase' },
+            { id: 'tech', label: 'Tech & AI', color: 'bg-indigo-600', keywords: 'artificial intelligence,robot,computer,chip', icon: 'fa-microchip' },
+            { id: 'agriculture', label: 'Agriculture', color: 'bg-green-600', keywords: 'agriculture,farm,harvest,wheat', icon: 'fa-tractor' },
+            { id: 'films', label: 'Films', color: 'bg-purple-600', keywords: 'cinema,movie theater,film set', icon: 'fa-film' },
+            { id: 'education', label: 'Education', color: 'bg-yellow-600', keywords: 'university,library,student', icon: 'fa-graduation-cap' }
+        ];
+
+        // --- MOCK DATA GENERATOR (High Quality Placeholders) ---
+        const generateMockPosts = (category, count) => {
+            const posts = [];
+            const keywords = CATEGORIES.find(c => c.id === category)?.keywords || 'news';
+            
+            const titles = [
+                `Global summit on ${category} reaches new milestone today.`,
+                `Top 10 innovations in ${category} you need to know about.`,
+                `Breaking: Major merger announced in the ${category} sector.`,
+                `How AI is revolutionizing the future of ${category}.`,
+                `Local hero wins prestigious award in ${category}.`,
+                `Market analysis: The rising trends in ${category} for 2026.`,
+                `Exclusive interview with the CEO of leading ${category} firm.`,
+                `Why ${category} is becoming the most popular career choice.`,
+                `New regulations passed affecting all ${category} industries.`,
+                `The unseen impact of climate change on ${category}.`,
+                `Viral: This ${category} moment is taking over the internet.`,
+                `Expert guide: How to start your journey in ${category}.`
+            ];
+
+            for (let i = 0; i < count; i++) {
+                posts.push({
+                    id: `post-${category}-${i}`,
+                    imageUrl: `https://source.unsplash.com/600x600/?${keywords.split(',')[i % 3]},sig=${Math.random()}`,
+                    // Fallback to picsum if unsplash source is flaky or strict
+                    fallbackImage: `https://picsum.photos/seed/${category}${i}/600/600`, 
+                    caption: titles[i % titles.length] + " #ReleaseMedia #" + category + " #News",
+                    permalink: '#',
+                    timestamp: new Date(Date.now() - Math.floor(Math.random() * 1000000000)).toISOString()
+                });
+            }
+            return posts;
+        };
+
+        // --- API & DATA HANDLING ---
+
+        class DataService {
+            static async fetchPosts(categoryId, limit) {
+                if (CONFIG.USE_MOCK_DATA) {
+                    // Simulate network delay
+                    return new Promise(resolve => {
+                        setTimeout(() => {
+                            resolve(generateMockPosts(categoryId, limit));
+                        }, 800); // 800ms delay for realism
+                    });
+                } else {
+                    return this.fetchFromInstagram(categoryId, limit);
+                }
+            }
+
+            static async fetchFromInstagram(categoryId, limit) {
+                try {
+                    // Get specific credentials for this category
+                    const creds = CONFIG.ACCOUNTS[categoryId];
+                    
+                    if (!creds || !creds.token || !creds.userId) {
+                        console.warn(`No Instagram credentials found for ${categoryId}, falling back to mock data.`);
+                        return generateMockPosts(categoryId, limit);
+                    }
+
+                    // 1. Fetch User Media using specific account credentials
+                    const url = `https://graph.instagram.com/${creds.userId}/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&access_token=${creds.token}`;
+                    const response = await fetch(url);
+                    
+                    if (!response.ok) {
+                        throw new Error(`Instagram API Error: ${response.statusText}`);
+                    }
+
+                    const data = await response.json();
+
+                    if (!data.data) throw new Error("API returned no data");
+
+                    // 2. No hashtag filtering needed because the account ITSELF is the source
+                    // Map to internal format
+                    return data.data.slice(0, limit).map(post => ({
+                        id: post.id,
+                        imageUrl: post.media_type === 'VIDEO' ? post.thumbnail_url : post.media_url,
+                        caption: post.caption || 'No caption available',
+                        permalink: post.permalink,
+                        timestamp: post.timestamp
+                    }));
+                } catch (error) {
+                    console.error(`Instagram fetch failed for ${categoryId}:`, error);
+                    // Fallback to mock data if specific account fails (prevents breaking whole site)
+                    return generateMockPosts(categoryId, limit);
+                }
+            }
+        }
+
+        // --- UI COMPONENTS ---
+
+        const Components = {
+            postCard: (post) => {
+                const date = new Date(post.timestamp).toLocaleDateString();
+                // Ensure image exists or use fallback
+                const img = post.imageUrl.includes('unsplash') ? post.imageUrl : post.fallbackImage;
+                
+                return `
+                <div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-slate-700 flex flex-col h-full group">
+                    <div class="relative h-48 overflow-hidden img-zoom-container bg-gray-200 dark:bg-slate-700">
+                        <img src="${img}" alt="News Image" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400?text=News+Image'">
+                        <div class="absolute top-2 right-2 bg-brand-dark/80 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-sm">
+                            <i class="fab fa-instagram"></i> INSTAGRAM
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center text-xs text-gray-400 mb-2">
+                            <i class="far fa-clock mr-1"></i> ${date}
+                        </div>
+                        <h3 class="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-3 line-clamp-2 leading-relaxed flex-grow">
+                            ${post.caption}
+                        </h3>
+                        <a href="${post.permalink}" target="_blank" class="mt-auto flex items-center justify-center w-full py-2 border border-brand-red text-brand-red rounded-lg text-sm font-bold hover:bg-brand-red hover:text-white transition-colors duration-300 group-hover:shadow-md">
+                            Read Post <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Social Share Strip -->
+                    <div class="px-4 py-3 bg-gray-50 dark:bg-slate-900 border-t border-gray-100 dark:border-slate-700 flex justify-between items-center text-gray-400">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider">Share</span>
+                        <div class="flex space-x-3 text-sm">
+                            <a href="#" class="hover:text-brand-blue hover:scale-110 transition transform"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="hover:text-sky-400 hover:scale-110 transition transform"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="hover:text-green-500 hover:scale-110 transition transform"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                `;
+            },
+
+            sectionHeader: (category) => `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-gray-200 dark:border-slate-700 pb-2">
+                    <div class="flex items-center">
+                        <div class="w-1 h-8 ${category.color} mr-3 rounded-full"></div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 dark:text-white uppercase tracking-tight">
+                            ${category.label}
+                        </h2>
+                    </div>
+                    <button onclick="router.navigate('${category.id}')" class="hidden md:flex items-center text-sm font-bold text-brand-red hover:text-brand-dark dark:hover:text-white transition">
+                        View All News <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            `,
+
+            mobileViewAllBtn: (categoryId) => `
+                <div class="mt-6 text-center md:hidden">
+                    <button onclick="router.navigate('${categoryId}')" class="w-full py-3 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-200 font-bold rounded-lg hover:bg-brand-red hover:text-white transition shadow-sm">
+                        View All ${categoryId.toUpperCase()} News
+                    </button>
+                </div>
+            `
+        };
+
+        // --- ROUTING & RENDERING ENGINE ---
+
+        const router = {
+            currentPage: 'home',
+
+            async navigate(pageId) {
+                this.currentPage = pageId;
+                window.scrollTo(0, 0);
+                
+                // Show loader
+                document.getElementById('global-loader').classList.remove('hidden');
+                document.getElementById('global-loader').classList.remove('opacity-0');
+
+                const app = document.getElementById('app');
+                const banner = document.getElementById('home-banner');
+                
+                // Update Nav Active State
+                document.querySelectorAll('.nav-link').forEach(el => {
+                    if (el.getAttribute('onclick').includes(pageId)) el.classList.add('text-brand-red');
+                    else el.classList.remove('text-brand-red');
+                });
+
+                if (pageId === 'home') {
+                    banner.classList.remove('hidden');
+                    await this.renderHome(app);
+                } else {
+                    banner.classList.add('hidden');
+                    const category = CATEGORIES.find(c => c.id === pageId);
+                    if (category) await this.renderCategoryPage(app, category);
+                }
+
+                // Hide loader
+                setTimeout(() => {
+                    document.getElementById('global-loader').classList.add('opacity-0');
+                    setTimeout(() => {
+                        document.getElementById('global-loader').classList.add('hidden');
+                    }, 500);
+                }, 400); // Slight artificial delay for smooth transition
+            },
+
+            async renderHome(container) {
+                container.innerHTML = '';
+                
+                for (const cat of CATEGORIES) {
+                    const section = document.createElement('section');
+                    section.className = 'mb-16 animate-slide-up';
+                    
+                    // Header
+                    let html = Components.sectionHeader(cat);
+                    
+                    // Grid
+                    html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">`;
+                    
+                    // Data
+                    const posts = await DataService.fetchPosts(cat.id, CONFIG.POST_LIMIT_HOME);
+                    posts.forEach(post => {
+                        html += Components.postCard(post);
+                    });
+                    
+                    html += `</div>`;
+                    html += Components.mobileViewAllBtn(cat.id);
+                    
+                    section.innerHTML = html;
+                    container.appendChild(section);
+                }
+            },
+
+            async renderCategoryPage(container, category) {
+                // Header Breadcrumb
+                const headerHtml = `
+                    <div class="mb-8 animate-fade-in text-center">
+                        <span class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-2 block">Category</span>
+                        <h1 class="text-4xl md:text-5xl font-serif font-black text-gray-900 dark:text-white mb-4">${category.label} News</h1>
+                        <div class="w-20 h-1 ${category.color} mx-auto rounded"></div>
+                    </div>
+                `;
+
+                // Grid
+                const posts = await DataService.fetchPosts(category.id, CONFIG.POST_LIMIT_CATEGORY);
+                let gridHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12 animate-slide-up">`;
+                
+                posts.forEach(post => {
+                    gridHtml += Components.postCard(post);
+                });
+                gridHtml += `</div>`;
+
+                // Pagination (Visual Only)
+                const paginationHtml = `
+                    <div class="flex justify-center pb-12">
+                        <button class="px-6 py-3 bg-brand-dark text-white rounded-full font-bold hover:bg-brand-red transition shadow-lg flex items-center disabled:opacity-50" onclick="this.innerHTML = '<i class=\'fas fa-spinner fa-spin mr-2\'></i> Loading...'; setTimeout(() => { alert('No more posts available right now.'); this.innerHTML = 'Load More News'; }, 1500);">
+                            Load More News <i class="fas fa-chevron-down ml-2"></i>
+                        </button>
+                    </div>
+                `;
+
+                container.innerHTML = headerHtml + gridHtml + paginationHtml;
+            }
+        };
+
+        // --- GLOBAL EVENTS & INIT ---
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        // Check local storage
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll To Top
+        const scrollBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollBtn.classList.remove('opacity-0', 'translate-y-10');
+            } else {
+                scrollBtn.classList.add('opacity-0', 'translate-y-10');
+            }
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Set Date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Docs Modal
+        window.showApiDocs = () => document.getElementById('docs-modal').classList.remove('hidden');
+        window.hideApiDocs = () => document.getElementById('docs-modal').classList.add('hidden');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            router.navigate('home');
+        });
+
+    </script>
+</body>
+</html>
